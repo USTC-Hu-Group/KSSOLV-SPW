@@ -1,0 +1,5 @@
+results/
+**/results/
+*.asv
+*.swp
+__pycache__/

@@ -1,59 +1,59 @@
 # KSSOLV-SPW
 
-KSSOLV-SPW implements the symmetrized plane-wave (SPW) framework in
-KSSOLV to accelerate iterative diagonalization in plane-wave density
-functional theory using space-group symmetry.
+Code for checking the pilot-based SPW (Strategy A) and adaptive SPW (Strategy B)
+calculations described in the article.
 
-## Overview
-
-The SPW method decomposes the plane-wave eigenproblem into independent
-symmetry-adapted subproblems associated with the small representations
-of the relevant little group. The implementation retains the underlying
-KSSOLV block-Davidson eigensolver and conventional Hamiltonian
-application.
+```text
+Pilot-SPW/          Strategy A
+Adaptive-SPW/       Strategy B
+Shared/structure/  Benchmark structures and a small Si2 example
+Shared/ppdata/     Pseudopotentials
+```
 
 ## Requirements
 
-- MATLAB R2022a or later
-- KSSOLV
-- Pymatgen
-- Additional dependencies listed in the source code
+MATLAB and Python with `pymatgen` and its dependencies, including NumPy, SciPy
+and spglib, are required. Pymatgen determines the symmetry operations for IBZ
+construction and charge-density symmetrization. The examples use the included
+BCS irrep tables.
 
-## Usage
+Select your Python environment in MATLAB:
 
-Instructions and example calculations will be provided here.
+```matlab
+pyenv('Version','/path/to/python/environment/bin/python');
+```
 
-## Reproducibility data
+## Run a test
 
-The benchmark data reported in the associated publication are described
-in the article and Supporting Information. Additional raw calculation
-log files are available from the corresponding authors upon reasonable
-request.
+Start a fresh MATLAB session for each strategy. From the package root, select
+one of the following:
 
-## Citation
+```matlab
+cd('Pilot-SPW/examples');
+test_pilot_spw
+```
 
-If you use KSSOLV-SPW, please cite:
+or
 
-[To be submitted]
+```matlab
+cd('Adaptive-SPW/examples');
+test_adaptive_spw
+```
 
-and the original KSSOLV publication:
+Both scripts initially select Si2. For the article examples, copy the material
+settings from the corresponding instructions:
 
-[KSSOLV citation]
-Jiao, S.; Zhang, Z.; Wu, K.; Wan, L.; Ma, H.; Li, J.; Chen, S.; Qin, X.; Liu, J.;
-Ding, Z.; Yang, J.; Li, Y.; Hu, W.; Lin, L.; Yang, C. KSSOLV 2.0: An efficient MATLAB
-toolbox for solving the Kohn-Sham equations with plane-wave basis set. Comput. Phys.
-Commun. 2022, 279, 108424.
+- [Strategy A: SG14, SG157, SG220 and SG230](Pilot-SPW/README.md)
+- [Strategy B: SG5 and SG220](Adaptive-SPW/README.md)
+
+Adjust the thread count for your hardware. The scripts initialize their own
+paths; do not add the entire package with `genpath`.
+
+The [benchmark input index](Shared/BENCHMARK_INPUTS.md) lists the other supplied
+structures.
+
+The original pilot-only version is preserved under the [original-pilot-spw](https://github.com/USTC-Hu-Group/KSSOLV-SPW/tree/original-pilot-spw) tag.
 
 ## License
 
-KSSOLV-SPW is distributed under the BSD 3-Clause License.
-
-This software is based on and extends KSSOLV Original KSSOLV
-copyright and license notices are retained in the corresponding source
-files.
-
-## Contact
-
-For questions about KSSOLV-SPW, please contact:
-
-WeiHu whuustc@ustc.edu.cn
+See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
