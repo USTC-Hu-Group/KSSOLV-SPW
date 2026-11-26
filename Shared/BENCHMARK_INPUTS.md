@@ -15,7 +15,7 @@
 | mp-1229321 | 7 | 168 | 1056 | 528 | 12 | test_sg7_natom168_CsMg_PO3_3_setup.m |
 | mp-1195608 | 9 | 244 | 1108 | 554 | 12 | test_sg9_natom240_C50Cl11_setup.m |
 | mp-1249637 | 12 | 168 | 896 | 448 | 24 | test_sg12_natom168_SiO2_sg12_setup.m |
-| mp-667742 | 14 | 208 | 1728 | 864 | 12 | test_sg14_natom208_Sb9S4F39_setup.m |
+| mp-14673 | 14 | 208 | 1728 | 864 | 12 | test_sg14_natom208_Sb9S4F39_setup.m |
 | mp-1198351 | 14 | 252 | 2016 | 1008 | 12 | test_sg14_natom252_La2Mo4O15_setup.m |
 | mp-1200292 | 14 | 288 | 1536 | 768 | 12 | test_sg14_natom288_SiO2_4_setup.m |
 | mp-1205257 | 19 | 344 | 1072 | 536 | 12 | test_sg19_natom344_CdSi3PH27C9I2_setup.m |
